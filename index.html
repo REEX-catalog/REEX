@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Каталог встраиваемой техники REEX</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Оптовый каталог встраиваемой техники REEX</title>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{--bg:#f1f3f6;--sf:#fff;--ink:#12171d;--mut:#5a6572;--ln:#dde2e8;--ac:#0b57d0;--acs:#e6eefc;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1317;--sf:#181e25;--ink:#eef1f4;--mut:#99a4b0;--ln:#2a323b;--ac:#6ea0ff;--acs:#1b2a44;--on:#0b1220;color-scheme:dark}}
@@ -12,35 +13,41 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Manrope,system-ui,sans-serif;padding-bottom:90px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sf);border-bottom:1px solid var(--ln);padding:12px 14px 8px}
-h1{font-size:18px;font-weight:800;margin:0 0 8px}
-input,textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}
-.chip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sf);border-bottom:1px solid var(--ln);padding:12px 14px 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+h1{font-size:18px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px}
+.badge{background:var(--ac);color:var(--on);font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.5px}
+input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:6px 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
 .chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
-main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
-.it{display:flex;gap:10px;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ln);border-radius:10px;padding:10px}
+.c-chip{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.it{display:flex;gap:10px;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ln);border-radius:12px;padding:10px;transition:border-color .15s}
 .it.sel{border-left-color:var(--ac)}
-.it.promo{background:var(--acs);border-color:var(--ac)}
-.it img{width:76px;height:110px;object-fit:contain;background:#fff;border-radius:6px;flex:none}
+.it img{width:84px;height:116px;object-fit:contain;background:#fff;border-radius:8px;flex:none;cursor:zoom-in}
+.ph{width:84px;height:116px;flex:none;background:#fff;border-radius:8px}
 .bd{flex:1;min-width:0}
 .m{font-weight:800;font-size:14px;overflow-wrap:anywhere}
-.nw{color:var(--ac);font-size:11px;font-weight:800;margin-left:4px}
-.t{color:var(--mut);font-size:12px}
-.d{font-size:12.5px;color:var(--mut);margin:4px 0;cursor:pointer}
+.nw{color:var(--ac);background:var(--acs);padding:1px 6px;border-radius:4px;font-size:11px;font-weight:800;margin-left:6px}
+.t{color:var(--mut);font-size:12px;margin-top:2px}
+.d{font-size:12.5px;color:var(--mut);margin:6px 0;cursor:pointer}
 .dl{max-height:5.6em;overflow:hidden;line-height:1.4}
 .d.open .dl{max-height:none}
-.d::after{content:"Все характеристики ▾";display:block;color:var(--ac);font-weight:700;font-size:12px;margin-top:3px}
+.d::after{content:"Все характеристики ▾";display:block;color:var(--ac);font-weight:700;font-size:12px;margin-top:4px}
 .d.open::after{content:"Свернуть ▴"}
 .k{color:var(--ink);font-weight:600}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
 .pr{font-weight:800;font-size:16px}
+.pr small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
 .q{display:flex;align-items:center;border:1px solid var(--ln);border-radius:999px;background:var(--sf)}
-.q button{width:36px;height:36px;border:0;background:none;color:var(--ac);font-size:20px;font-weight:800;cursor:pointer}
-.q span{min-width:24px;text-align:center;font-weight:800}
+.q button{width:34px;height:34px;border:0;background:none;color:var(--ac);font-size:19px;font-weight:800;cursor:pointer}
+.q span{min-width:24px;text-align:center;font-weight:800;font-size:14px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--sf);border-top:1px solid var(--ln);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:10px}
 .bar b{font-size:17px}
-.btn{border:0;border-radius:10px;background:var(--ac);color:var(--on);font:inherit;font-weight:800;padding:12px 16px;cursor:pointer;text-decoration:none;text-align:center;display:block}
+.btn{border:0;border-radius:10px;background:var(--ac);color:var(--on);font:inherit;font-weight:800;padding:11px 16px;cursor:pointer;text-decoration:none;text-align:center;display:block}
 .btn.g{background:var(--acs);color:var(--ac)}
 .btn:disabled{opacity:.6}
 #ord{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;display:none;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px))}
@@ -49,15 +56,6 @@ main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:8px;grid-templ
 .ln .m{font-size:13px}
 #msg{color:var(--mut);font-size:13px;min-height:18px}
 .acts{display:grid;gap:8px}
-#shw{position:fixed;left:-9999px;top:0}
-#sheet{width:700px;background:#fff;color:#000;font:13px/1.35 Arial,Helvetica,sans-serif;padding:8px}
-#sheet table{width:100%;border-collapse:collapse;margin-top:12px}
-#sheet th,#sheet td{border-bottom:1px solid #ccc;padding:6px 4px;text-align:left;vertical-align:middle}
-#sheet tr{page-break-inside:avoid}
-#sheet img{width:36px;height:52px;object-fit:contain}
-
-.it img{cursor:zoom-in}
-.ph{width:76px;height:110px;flex:none}
 #lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;cursor:zoom-out}
 #lb[hidden]{display:none}
 #lb img{height:min(82vh,1000px);max-width:100%;object-fit:contain;background:#fff;border-radius:8px}
@@ -66,235 +64,262 @@ main{max-width:1000px;margin:0 auto;padding:10px;display:grid;gap:8px;grid-templ
 main{max-width:1320px;padding:20px;gap:16px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
 .it{flex-direction:column;border-left-width:1px;border-top:4px solid var(--ln);padding:16px;gap:12px}
 .it.sel{border-left-color:var(--ln);border-top-color:var(--ac)}
-.it img,.it .ph{width:100%;height:300px}
+.it img,.it .ph{width:100%;height:280px}
 .bd{display:flex;flex-direction:column}
-.row{margin-top:auto;padding-top:8px}
+.row{margin-top:auto;padding-top:10px}
 .m{font-size:16px}.t{font-size:13px}.d{font-size:13.5px}.dl{max-height:8.4em}.pr{font-size:20px}
-header{padding:14px 24px 10px}
-header input{max-width:520px}
+header{padding:14px 24px 12px}
+header input{max-width:440px}
 }
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.top h1{margin:0}
-.lg{border:1px solid var(--ln);background:none;color:var(--ac);border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
-.lg.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
-#lgm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
-#lgm[hidden]{display:none}
-.box{background:var(--sf);border-radius:14px;padding:18px;width:100%;max-width:360px;display:grid;gap:10px}
-.tabs{display:flex;gap:4px;margin:0 0 8px}
-.tab{flex:1;padding:9px 6px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
-.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+@media print{
+body{padding:0;background:#fff;color:#000}
+header,.bar,#lb,#ord .acts,#ord input,#ord textarea,#back{display:none!important}
+#ord{position:static;display:block!important;padding:0;background:#fff}
+.ln{border:1px solid #ccc;break-inside:avoid}
+.q button{display:none}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><h1>Каталог встраиваемой техники REEX</h1><button class="lg" id="lg" hidden>Оптовый вход</button></div>
-<div class="tabs" id="tabs" style="display:none"></div>
-<input id="s" type="search" placeholder="Поиск по модели или названию" autocomplete="off">
+<div class="top">
+  <h1>Оптовый каталог <span class="badge">REEX</span></h1>
+  <span style="font-size:12px;color:var(--mut)" id="found">Загрузка...</span>
+</div>
+<input id="s" type="search" placeholder="Поиск по модели, цвету или характеристикам" autocomplete="off">
 <div class="chips" id="chips"></div>
+<div class="chips" id="cchips"></div>
 </header>
-<main id="list"></main>
-<div class="bar"><div><div style="font-size:12px;color:var(--mut)" id="cnt">Ничего не выбрано</div><b id="tot">0 ₽</b></div><button class="btn" id="open">Мой заказ</button></div>
+<main id="list"><p style="padding:14px;color:var(--mut)">Загрузка оптового прайс-листа REEX...</p></main>
+<div class="bar">
+  <div>
+    <div style="font-size:12px;color:var(--mut)" id="cnt">Ничего не выбрано</div>
+    <b id="tot">0 ₽</b>
+  </div>
+  <button class="btn" id="open">Мой заказ</button>
+</div>
 
 <section id="ord"><div class="in">
-<h1>Ваш заказ</h1>
-<div id="lines"></div>
-<input id="nm" placeholder="Ваше имя">
-<input id="ph" type="tel" placeholder="Телефон">
-<textarea id="cm" rows="2" placeholder="Комментарий (необязательно)"></textarea>
-<div class="acts">
-<button class="btn" id="pdf">Скачать PDF</button>
-<button class="btn g" id="xls">Скачать Excel</button>
-<a class="btn g" id="wa" target="_blank" rel="noopener">Отправить списком в WhatsApp</a>
-<button class="btn g" id="back">Вернуться в каталог</button>
-</div>
-<div id="msg"></div>
+  <h1>Оптовый заказ · REEX</h1>
+  <div id="lines"></div>
+  <input id="nm" placeholder="Название салона / Ваше имя">
+  <input id="ph" type="tel" placeholder="Телефон">
+  <textarea id="cm" rows="2" placeholder="Комментарий (необязательно)"></textarea>
+  <div class="acts">
+    <button class="btn" id="pdf">Скачать PDF / Печать</button>
+    <button class="btn g" id="xls">Скачать Excel</button>
+    <a class="btn g" id="wa" target="_blank" rel="noopener">Отправить списком в WhatsApp</a>
+    <button class="btn g" id="back">Вернуться в каталог</button>
+  </div>
+  <div id="msg"></div>
 </div></section>
-<div id="lgm" hidden><div class="box"><h2 style="margin:0;font-size:17px">Вход для оптовых клиентов</h2><input id="lu" placeholder="Логин" autocomplete="username" autocapitalize="none"><input id="lp" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn" id="lgo">Войти</button><button class="btn g" id="lgc">Отмена</button><div id="lgmsg" style="font-size:13px;color:var(--mut);min-height:18px"></div></div></div>
 <div id="lb" hidden><img alt=""><div class="cap"></div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cloudflare.com"></script>
 <script>
-const BASE_URL='https://ucuk2611-cyber.github.io/mideamarket/';
-const absUrl=u=>{if(!u)return'';if(/^https?:\/\//i.test(u)||u.startsWith('data:'))return u;return BASE_URL+u.replace(/^\.?\//,'')};
+// Укажите номер WhatsApp в формате 79991234567 (когда будет готов)
+const WA = '';
 
-let D={items:[],groups:[]},byId={};const TAG={reex:'REEX '};let brand='reex',G={};
-// Укажите номер телефона WhatsApp в формате 79XXXXXXXXX ниже (например: let WA='79991234567';)
-let WA='';
+const SRC = 'https://ucuk2611-cyber.github.io/mideamarket/';
+const OPT_U = 'opt';
+const OPT_P = 'Midea123321';
 
-const $=s=>document.querySelector(s);
-const money=n=>n.toLocaleString('ru-RU')+'\u00a0₽';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let qty={},grp='Все',qs='';
-try{qty=JSON.parse(localStorage.getItem('reex_q')||'{}')}catch(e){}
-const keep=()=>{try{localStorage.setItem('reex_q',JSON.stringify(qty))}catch(e){}};
-const sel=()=>D.items.filter(x=>qty[x.id]>0);
-const total=()=>sel().reduce((a,x)=>a+pr(x)*qty[x.id],0);
+let ITEMS = [], byId = {};
+const $ = s => document.querySelector(s);
+const money = n => Number(n).toLocaleString('ru-RU') + '\u00a0₽';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const full = x => (x.t ? x.t + ' ' : '') + 'REEX ' + x.m;
 
-function fmtDesc(s){
- s=String(s||'');
- if(s.indexOf('\n')>=0)return s.split('\n').map(x=>x.trim()).filter(Boolean);
- s=s.replace(/(\S{2,})[ \t]{2,}(?=[А-ЯЁA-Z][а-яёa-z]|\d)/g,'$1, ');
- let t=s.replace(/\s+/g,' ').trim().replace(/\s+,/g,',');
- t=t.replace(/([а-яёa-zA-Z\)])\.(?=[А-ЯЁA-Z\d])/g,'$1. ').replace(/(\d)\.(?=[А-ЯЁA-Z])/g,'$1. ').replace(/\s\.(?=[А-ЯЁA-Z])/g,'. ')
-  .replace(/\)(?=[А-ЯЁA-Z])/g,') ').replace(/([а-яёa-z]),(?=[А-ЯЁA-Zа-яёa-z\d])/g,'$1, ');
- t=t.replace(/(Вт|дБ|кг) (?=[А-ЯЁ][а-яё]|БЕЗ)/g,'$1, ').replace(/(стали) (?=\d)/g,'$1, ').replace(/(процесса) (?=Защита)/g,'$1, ');
- t=t.replace(/\(([^)]*)\),\s*мм\s*:/g,'($1, мм):');
- t=t.replace(/(^|[\s(\/])(комб|авт|хром|утапл|нерж)\.,/g,'$1$2\u0001\u0002');
- t=t.replace(/(^|[\s(\/])(Макс|макс|Эл|эл|ст|комб|авт|хром|утапл|нерж|компл|мин|Мин|шт)\./g,'$1$2\u0001');
- t=t.replace(/([^\s,.;:])\s+(?=(?:[Цц]вет\s*[-–:]|Габариты|Размеры \(|Максимальная загрузка|Класс энергопотребления:|Установка в колонну|Управление:))/g,'$1, ');
- const out=[];let cur='',d=0;
- for(let i=0;i<t.length;i++){const c=t[i];
-  if(c==='(')d++;else if(c===')')d=Math.max(0,d-1);
-  if(d===0&&(c===','||c==='.'||c===';')&&(t[i+1]===' '||i===t.length-1)){out.push(cur);cur='';i++;continue}
-  cur+=c}
- out.push(cur);
- const keys=/^(Класс энергопотребления|Полезный объ[её]м|Объ[её]м|Мощность микроволн|Мощность гриля|Мощность|Уровень шума|Производительность|Максимальная загрузка|Макс\. Скорость отжима|Глубина|Ширина)\s+(\S.*)$/i;
- return out.map(x=>x.replace(/\u0001/g,'.').replace(/\u0002/g,',').trim().replace(/[.,;]+$/,'').trim()).filter(Boolean).map(x=>{
-  let m;
-  if(x.indexOf(':')<0){
-   if((m=x.match(/^(\d+)\s*компл\.?$/i)))x='Вместимость: '+m[1]+' комплектов';
-   else if((m=x.match(/^(\d+)\s*см$/i)))x='Ширина: '+m[1]+' см';
-   else if((m=x.match(/^([^\d:]{3,50}?)\s+[-–]\s+(\S.*)$/))&&m[1].split(' ').length<=6)x=m[1]+': '+m[2];
-   else if((m=x.match(keys)))x=m[1]+': '+m[2];
-  }else x=x.replace(/\s*:\s*/,': ');
-  return x.charAt(0).toUpperCase()+x.slice(1)})}
+let qty = {}, grp = 'Все', clr = 'Все цвета', qs = '';
+try { qty = JSON.parse(localStorage.getItem('reex_opt_q') || '{}'); } catch(e) {}
+const keep = () => { try { localStorage.setItem('reex_opt_q', JSON.stringify(qty)); } catch(e) {} };
+const sel = () => ITEMS.filter(x => qty[x.id] > 0);
+const total = () => sel().reduce((a, x) => a + x.p * qty[x.id], 0);
 
-const full=x=>(x.t?x.t+' ':'')+(TAG[x.b]||'')+x.m;
-function descHtml(d){return fmtDesc(d).map(l=>{const i=l.indexOf(': ');return i>0&&i<46?'<div><span class="k">'+esc(l.slice(0,i))+':</span> '+esc(l.slice(i+2))+'</div>':'<div>'+esc(l)+'</div>'}).join('')}
+const COLORS = [
+  {name:'Все цвета', hex:''},
+  {name:'Чёрный', hex:'#1f2429'},
+  {name:'Белый', hex:'#ffffff'},
+  {name:'Бежевый', hex:'#e8dcc4'},
+  {name:'Серый', hex:'#8a949e'},
+  {name:'Нержавейка', hex:'#c5ccd3'}
+];
 
-const _en=new TextEncoder(),_de=new TextDecoder();
-const b2a=b=>btoa(String.fromCharCode.apply(null,new Uint8Array(b)));
-const a2b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function dkey(u,p,salt){const k=await crypto.subtle.importKey('raw',_en.encode(u.trim().toLowerCase()+'\n'+p.trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function unseal(o,u,p){const k=await dkey(u,p,a2b(o.s));return JSON.parse(_de.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a2b(o.i)},k,a2b(o.d))))}
-async function seal(m,u,p){const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await dkey(u,p,s);return{v:1,s:b2a(s),i:b2a(iv),d:b2a(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,_en.encode(JSON.stringify(m))))}}
-let W=null,OPTS=[];
-const pr=x=>(W&&W[x.id]>0)?W[x.id]:x.p;
-function mode(){const b=$('#lg');b.textContent=W?'Опт · Выйти':'Оптовый вход';b.classList.toggle('on',!!W);draw();bar();if($('#ord').style.display==='block')lines()}
-async function unsealAll(u,p){const r=await Promise.allSettled(OPTS.map(o=>unseal(o,u,p)));const ok=r.filter(x=>x.status==='fulfilled').map(x=>x.value);if(!ok.length)throw new Error('bad');return Object.assign({},...ok)}
-async function loadOpt(){OPTS=[];for(const b of BRANDS){try{const r=await fetch(b.opt+'?'+Date.now());if(r.ok)OPTS.push(await r.json())}catch(e){}}
- $('#lg').hidden=!OPTS.length;if(!OPTS.length)return;
- try{const a=JSON.parse(localStorage.getItem('reex_auth')||localStorage.getItem('midea_auth')||'null');if(a){W=await unsealAll(a[0],a[1]);mode()}}catch(e){W=null}}
-$('#lg').onclick=()=>{if(W){W=null;try{localStorage.removeItem('reex_auth');localStorage.removeItem('midea_auth')}catch(e){}mode()}else{$('#lgm').hidden=false;$('#lgmsg').textContent='';$('#lu').focus()}};
-$('#lgc').onclick=()=>{$('#lgm').hidden=true};
-async function doLogin(){const m=$('#lgmsg'),u=$('#lu').value,p=$('#lp').value;
- if(!u.trim()||!p.trim()){m.textContent='Введите логин и пароль.';return}
- if(!window.crypto||!crypto.subtle){m.textContent='Вход работает только на защищённой странице (https).';return}
- m.textContent='Проверяю…';
- try{W=await unsealAll(u,p);try{localStorage.setItem('reex_auth',JSON.stringify([u,p]))}catch(e){}$('#lgm').hidden=true;$('#lp').value='';mode()}
- catch(e){W=null;m.textContent='Неверный логин или пароль.'}}
-$('#lgo').onclick=doLogin;$('#lp').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+function detectColor(x) {
+  const txt = (x.m + ' ' + x.d).toLowerCase();
+  if (/цвет:\s*черн|цвет:\s*чёрн|\bbk\b|\brbk\b/.test(txt)) return 'Чёрный';
+  if (/цвет:\s*бел|\bwh\b|\brwh\b|\brgwh\b|\brswh\b/.test(txt)) return 'Белый';
+  if (/цвет:\s*бежев|\bbe\b|\brbe\b|\brgbe\b/.test(txt)) return 'Бежевый';
+  if (/цвет:\s*сер|\bgr\b|\bglgr\b/.test(txt)) return 'Серый';
+  if (/нержав|\bx\b/.test(txt)) return 'Нержавейка';
+  return 'Другое';
+}
 
-function bar(){const n=sel().reduce((a,x)=>a+qty[x.id],0);
- $('#cnt').textContent=n?'Выбрано: '+n+' шт.':'Ничего не выбрано';$('#tot').textContent=money(total());tabs()}
-function upd(id){const r=document.querySelector('.it[data-id="'+id+'"]');
- if(r){r.querySelector('.q span').textContent=qty[id]||0;r.classList.toggle('sel',qty[id]>0)}
- keep();bar();if($('#ord').style.display==='block')lines()}
-function chg(id,dlt){qty[id]=Math.max(0,(qty[id]||0)+dlt);if(!qty[id])delete qty[id];upd(id)}
+function unb64(s) {
+  const b = atob(s), a = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+  return a;
+}
 
-function row(x){const imgSrc=absUrl(x.i);return '<article class="it'+(x.id==='combo'?' promo':'')+(qty[x.id]?' sel':'')+'" data-id="'+x.id+'">'+(imgSrc?'<img src="'+esc(imgSrc)+'" alt="" loading="lazy">':'<div class="ph"></div>')+'<div class="bd"><div class="m">'+esc(x.m)+(x.n?'<span class="nw">Новинка</span>':'')+'</div><div class="t">'+esc(x.t)+'</div><div class="d"><div class="dl">'+descHtml(x.d)+'</div></div><div class="row"><span class="pr">'+money(pr(x))+'</span><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+(qty[x.id]||0)+'</span><button data-a="1" aria-label="Больше">+</button></div></div></div></article>'}
-function draw(){const k=qs.trim().toLowerCase();
- const a=D.items.filter(x=>x.b===brand&&(grp==='Все'||x.g===grp)&&(!k||(x.m+' '+x.t+' '+x.d).toLowerCase().includes(k)));
- $('#list').innerHTML=a.length?a.map(row).join(''):'<p style="padding:14px;color:var(--mut)">Ничего не найдено. Измените запрос или выберите другую категорию.</p>'}
-function chips(){$('#chips').innerHTML=['Все'].concat(G[brand]||[]).map(g=>'<button class="chip'+(g===grp?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>').join('')}
-$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b){grp=b.dataset.g;chips();draw()}};
-$('#s').oninput=e=>{qs=e.target.value;draw()};
-$('#list').onclick=e=>{const r=e.target.closest('.it');if(!r)return;
- if(e.target.tagName==='IMG'){const x=byId[r.dataset.id];$('#lb img').src=absUrl(x.i);$('#lb .cap').textContent=full(x)+' · '+money(pr(x));$('#lb').hidden=false;return}
- const b=e.target.closest('button[data-a]');
- if(b)chg(r.dataset.id,+b.dataset.a);else if(e.target.closest('.d'))e.target.closest('.d').classList.toggle('open')};
+async function decOpt(enc, u, p) {
+  const E = new TextEncoder(), D = new TextDecoder();
+  const base = await crypto.subtle.importKey('raw', E.encode(u + ':' + p), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt:unb64(enc.s), iterations:enc.i, hash:'SHA-256'},
+    base, {name:'AES-GCM', length:256}, false, ['decrypt']
+  );
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(enc.iv)}, key, unb64(enc.d));
+  return JSON.parse(D.decode(plain));
+}
 
-function lines(){const a=sel();
- $('#lines').innerHTML=a.length?a.map(x=>'<div class="ln" data-id="'+x.id+'"><div style="min-width:0"><div class="m">'+esc(full(x))+'</div><div class="t">'+money(pr(x))+' × '+qty[x.id]+' = '+money(pr(x)*qty[x.id])+'</div></div><div class="q"><button data-a="-1" aria-label="Меньше">−</button><span>'+qty[x.id]+'</span><button data-a="1" aria-label="Больше">+</button></div></div>').join('')+'<div style="text-align:right;font-size:18px;font-weight:800;margin-top:6px">Итого: '+money(total())+'</div>':'<p style="color:var(--mut)">Пока ничего не выбрано. Вернитесь в каталог и нажмите «+» у нужных позиций.</p>';
- wa()}
-$('#lines').onclick=e=>{const r=e.target.closest('.ln'),b=e.target.closest('button[data-a]');if(r&&b)chg(r.dataset.id,+b.dataset.a)};
-$('#open').onclick=()=>{$('#ord').style.display='block';$('#msg').textContent='';lines()};
-$('#back').onclick=()=>{$('#ord').style.display='none'};
-['#nm','#ph','#cm'].forEach(s=>$(s).oninput=wa);
-
-function orderText(){const a=sel();
- let t='Заказ по каталогу REEX'+($('#nm').value?'\nИмя: '+$('#nm').value:'')+($('#ph').value?'\nТелефон: '+$('#ph').value:'')+'\n\n';
- t+=a.map((x,i)=>(i+1)+'. '+full(x)+' — '+qty[x.id]+' × '+money(pr(x))+' = '+money(pr(x)*qty[x.id])).join('\n');
- t+='\n\nИтого: '+money(total());if($('#cm').value)t+='\nКомментарий: '+$('#cm').value;return t}
-function wa(){$('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(orderText())}
-
-let TITLE='Каталог встраиваемой техники REEX',FONTS=null;
-const pm=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽';
-async function b64(url){const r=await fetch(absUrl(url));if(!r.ok)throw new Error('font');const u=new Uint8Array(await r.arrayBuffer());let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
-function pic(src){return fetch(absUrl(src)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>ok({d:fr.result,w:im.naturalWidth,h:im.naturalHeight});im.src=fr.result};fr.readAsDataURL(b)}))}
-
-async function makePdf(){
- const {jsPDF}=window.jspdf,a=sel(),pics={};
- if(!FONTS)FONTS=await Promise.all([b64('fonts/pdf-regular.ttf'),b64('fonts/pdf-bold.ttf')]);
- await Promise.all(a.filter(x=>x.i).map(async x=>{try{pics[x.id]=await pic(x.i)}catch(e){}}));
- const doc=new jsPDF({unit:'mm',format:'a4'}),L=12,R=198;
- doc.addFileToVFS('pf-r.ttf',FONTS[0]);doc.addFont('pf-r.ttf','PF','normal');
- doc.addFileToVFS('pf-b.ttf',FONTS[1]);doc.addFont('pf-b.ttf','PF','bold');
- const nm=$('#nm').value.trim(),ph=$('#ph').value.trim(),cm=$('#cm').value.trim();
- let y=16;doc.setFont('PF','bold');doc.setFontSize(16);doc.text('Заказ · '+(TITLE||'Каталог REEX'),L,y);
- y+=7;doc.setFont('PF','normal');doc.setFontSize(10);
- ['Дата: '+new Date().toLocaleDateString('ru-RU')].concat(nm?['Клиент: '+nm]:[],ph?['Телефон: '+ph]:[],cm?['Комментарий: '+cm]:[]).forEach(t=>doc.splitTextToSize(t,R-L).forEach(l=>{doc.text(l,L,y);y+=5}));
- y+=3;
- const head=()=>{doc.setFont('PF','bold');doc.setFontSize(9);doc.setTextColor(0);doc.text('№',L,y);doc.text('Фото',L+8,y);doc.text('Наименование',L+28,y);doc.text('Кол-во',146,y,{align:'right'});doc.text('Цена',172,y,{align:'right'});doc.text('Сумма',R,y,{align:'right'});doc.setDrawColor(120);doc.line(L,y+2,R,y+2);y+=4};
- head();
- a.forEach((x,i)=>{
-  doc.setFont('PF','bold');doc.setFontSize(9.5);const t1=doc.splitTextToSize(full(x),100);
-  doc.setFont('PF','normal');doc.setFontSize(8.5);const t2=[];
-  const h=Math.max(23,(t1.length+t2.length)*4.3+5);
-  if(y+h>284){doc.addPage();y=14;head()}
-  const p=pics[x.id];if(p){const k=Math.min(16/p.w,20/p.h),w=p.w*k,hh=p.h*k;doc.addImage(p.d,'JPEG',L+8+(16-w)/2,y+1.5+(20-hh)/2,w,hh)}
-  let ty=y+5.5;doc.setFont('PF','bold');doc.setFontSize(9.5);t1.forEach(l=>{doc.text(l,L+28,ty);ty+=4.3});
-  doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(90);t2.forEach(l=>{doc.text(l,L+28,ty);ty+=4.3});doc.setTextColor(0);
-  doc.setFontSize(9.5);doc.text(String(i+1),L,y+5.5);doc.text(String(qty[x.id]),146,y+5.5,{align:'right'});doc.text(pm(pr(x)),172,y+5.5,{align:'right'});
-  doc.setFont('PF','bold');doc.text(pm(pr(x)*qty[x.id]),R,y+5.5,{align:'right'});
-  doc.setDrawColor(215);doc.line(L,y+h-.5,R,y+h-.5);y+=h});
- if(y+22>284){doc.addPage();y=14}
- doc.setFont('PF','bold');doc.setFontSize(13);doc.setTextColor(0);doc.text('Итого: '+pm(total()),R,y+7,{align:'right'});
- doc.setFont('PF','normal');doc.setFontSize(8.5);doc.setTextColor(100);doc.text('Предварительный расчёт по '+(W?'оптовым ценам (с НДС)':'розничным ценам')+'. Наличие и итоговую стоимость подтвердит менеджер.',L,y+14);
- return doc.output('blob')}
-
-function makeXlsx(){const X=window.XLSX,a=sel(),n=a.length+1;
- const ws=X.utils.aoa_to_sheet([['Артикул','Наименование','Кол-во','Цена','Сумма']].concat(a.map(x=>[x.m,full(x),qty[x.id],pr(x),pr(x)*qty[x.id]])));
- X.utils.sheet_add_aoa(ws,[['','','','Итого',total()]],{origin:'A'+(n+2)});
- X.utils.sheet_add_aoa(ws,[['Дата',new Date().toLocaleDateString('ru-RU')],['Клиент',$('#nm').value.trim()],['Телефон',$('#ph').value.trim()],['Комментарий',$('#cm').value.trim()]],{origin:'G1'});
- ws['!cols']=[{wch:22},{wch:44},{wch:8},{wch:12},{wch:14},{wch:3},{wch:14},{wch:30}];
- const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Заказ');
- return new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
-
-async function giveFile(blob,name,m){
- const f=new File([blob],name,{type:blob.type});
- if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){
-  try{await navigator.share({files:[f]});m.textContent='Готово. Выберите WhatsApp и отправьте файл нам.';return}catch(x){if(x.name==='AbortError')return}}
- const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
- m.textContent='Файл сохранён на устройство. Отправьте его нам.'}
-const fname=ext=>'Заказ_REEX_'+($('#nm').value||'клиент').replace(/[^\wА-Яа-яЁё-]+/g,'_')+'.'+ext;
-function run(btn,label,job){return async()=>{const m=$('#msg');m.textContent='';
- if(!sel().length){m.textContent='Сначала выберите позиции в каталоге.';return}
- btn.disabled=true;btn.textContent='Готовлю…';
- try{await job(m)}catch(x){console.error(x);m.textContent='Не удалось создать файл ('+(x&&x.message||'ошибка')+'). Повторите или отправьте список через WhatsApp.'}
- finally{btn.disabled=false;btn.textContent=label}}}
-$('#pdf').onclick=run($('#pdf'),'Скачать PDF',async m=>{if(!window.jspdf)throw new Error('нет модуля PDF');
- const blob=await Promise.race([makePdf(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),45000))]);await giveFile(blob,fname('pdf'),m)});
-$('#xls').onclick=run($('#xls'),'Скачать Excel',async m=>{if(!window.XLSX)throw new Error('нет модуля Excel');await giveFile(makeXlsx(),fname('xlsx'),m)});
-
-$('#lb').onclick=()=>{$('#lb').hidden=true};
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true});
-
-const BRANDS=[{id:'reex',name:'Reex',cat:BASE_URL+'data/reex.json',opt:BASE_URL+'data/reex.opt.enc.json'}];
-function tabs(){if(BRANDS.length<=1){$('#tabs').style.display='none';return}$('#tabs').style.display='flex';$('#tabs').innerHTML=BRANDS.map(b=>{const n=sel().filter(x=>x.b===b.id).reduce((a,x)=>a+qty[x.id],0);return '<button class="tab'+(b.id===brand?' on':'')+'" data-b="'+b.id+'">'+b.name+(n?' · '+n:'')+'</button>'}).join('')}
-$('#tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){brand=t.dataset.b;grp='Все';qs='';$('#s').value='';chips();draw();tabs()}};
-
-Promise.all(BRANDS.map(b=>fetch(b.cat+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>({b,j})).catch(()=>null))).then(res=>{
- res=res.filter(Boolean);if(!res.length)throw 0;
- D={items:[],groups:[]};G={};
- res.forEach(({b,j})=>{const its=(j.items||[]).map(x=>Object.assign({},x,{b:b.id})),gs=j.groups||[],used=[...new Set(its.map(x=>x.g))];
-  G[b.id]=gs.filter(g=>used.includes(g)).concat(used.filter(g=>!gs.includes(g)));
-  its.sort((p,q)=>G[b.id].indexOf(p.g)-G[b.id].indexOf(q.g));D.items=D.items.concat(its)});
- TITLE='Каталог встраиваемой техники REEX';
- byId=Object.fromEntries(D.items.map(x=>[x.id,x]));
- Object.keys(qty).forEach(k=>{if(!byId[k]||!(qty[k]>0))delete qty[k]});
- if(!G[brand])brand=res[0].b.id;
- chips();draw();bar();loadOpt()}).catch(()=>{$('#list').innerHTML='<p style="padding:14px">Не удалось загрузить данные каталога REEX. Проверьте подключение к интернету.</p>'});
-</script>
-</body>
-</html>
+function descHtml(d) {
+return String(d || '').split('\n').filter(Boolean).map(l => {
+const i = l.indexOf(': ');
+return i > 0 ? '' + esc(l.slice(0, i)) + ': ' + esc(l.slice(i + 2)) + '' : '' + esc(l) + '';
+}).join('');
+}
+function bar() {
+const n = sel().reduce((a, x) => a + qty[x.id], 0);
+$('#cnt').textContent = n ? 'Выбрано: ' + n + ' шт.' : 'Ничего не выбрано';
+$('#tot').textContent = money(total());
+}
+function upd(id) {
+const r = document.querySelector('.it[data-id="' + id + '"]');
+if (r) {
+r.querySelector('.q span').textContent = qty[id] || 0;
+r.classList.toggle('sel', qty[id] > 0);
+}
+keep();
+bar();
+if ($('#ord').style.display === 'block') lines();
+}
+function chg(id, dlt) {
+qty[id] = Math.max(0, (qty[id] || 0) + dlt);
+if (!qty[id]) delete qty[id];
+upd(id);
+}
+function row(x) {
+const imgUrl = x.i ? (x.i.startsWith('http') ? x.i : SRC + x.i) : '';
+return '' +
+(imgUrl ? '' : '') +
+'' +
+'REEX ' + esc(x.m) + (x.n ? 'Новинка' : '') + '' +
+'' + esc(x.t) + '' +
+'' + descHtml(x.d) + '' +
+'' +
+'Опт' + money(x.p) + '' +
+'−' + (qty[x.id] || 0) + '+' +
+'' +
+'';
+}
+function draw() {
+const k = qs.trim().toLowerCase();
+const a = ITEMS.filter(x =>
+(grp === 'Все' || x.g === grp) &&
+(clr === 'Все цвета' || x.c === clr) &&
+(!k || ('reex ' + x.m + ' ' + x.t + ' ' + x.d).toLowerCase().includes(k))
+);
+$('#found').textContent = 'Моделей: ' + a.length;
+$('#list').innerHTML = a.length ? a.map(row).join('') : 'Ничего не найдено.';
+}
+function chips() {
+const groups = ['Все'].concat([...new Set(ITEMS.map(x => x.g))]);
+$('#chips').innerHTML = groups.map(g => '' + esc(g) + '').join('');
+$('#cchips').innerHTML = COLORS.map(c =>
+'' +
+(c.hex ? '' : '') + esc(c.name) + ''
+).join('');
+}
+$('#chips').onclick = e => { const b = e.target.closest('.chip'); if (b) { grp = b.dataset.g; chips(); draw(); } };
+$('#cchips').onclick = e => { const b = e.target.closest('.chip'); if (b) { clr = b.dataset.c; chips(); draw(); } };
+$('#s').oninput = e => { qs = e.target.value; draw(); };
+$('#list').onclick = e => {
+const r = e.target.closest('.it');
+if (!r) return;
+if (e.target.tagName === 'IMG') {
+const x = byId[r.dataset.id];
+$('#lb img').src = x.i.startsWith('http') ? x.i : SRC + x.i;
+$('#lb .cap').textContent = full(x) + ' · Опт: ' + money(x.p);
+$('#lb').hidden = false;
+return;
+}
+const b = e.target.closest('button[data-a]');
+if (b) chg(r.dataset.id, +b.dataset.a);
+else if (e.target.closest('.d')) e.target.closest('.d').classList.toggle('open');
+};
+function lines() {
+const a = sel();
+$('#lines').innerHTML = a.length ? a.map(x =>
+'' +
+'' + esc(full(x)) + '' + money(x.p) + ' × ' + qty[x.id] + ' = ' + money(x.p * qty[x.id]) + '' +
+'−' + qty[x.id] + '+' +
+''
+).join('') + 'Итого (опт): ' + money(total()) + ''
+: 'Пока ничего не выбрано. Вернитесь в каталог и нажмите «+» у нужных позиций.';
+wa();
+}
+$('#lines').onclick = e => {
+const r = e.target.closest('.ln'), b = e.target.closest('button[data-a]');
+if (r && b) chg(r.dataset.id, +b.dataset.a);
+};
+$('#open').onclick = () => { $('#ord').style.display = 'block'; $('#msg').textContent = ''; lines(); };
+$('#back').onclick = () => { $('#ord').style.display = 'none'; };
+['#nm', '#ph', '#cm'].forEach(s => $(s).oninput = wa);
+function orderText() {
+const a = sel();
+let t = 'Оптовый заказ по каталогу REEX' + ($('#nm').value ? '\nСалон / Имя: ' + $('#nm').value : '') + ($('#ph').value ? '\nТелефон: ' + $('#ph').value : '') + '\n\n';
+t += a.map((x, i) => (i + 1) + '. ' + full(x) + ' — ' + qty[x.id] + ' × ' + money(x.p) + ' = ' + money(x.p * qty[x.id])).join('\n');
+t += '\n\nИтого: ' + money(total());
+if ($('#cm').value) t += '\nКомментарий: ' + $('#cm').value;
+return t;
+}
+function wa() {
+const cleanPhone = WA.replace(/\D/g, '');
+const base = cleanPhone ? 'wa.me' + cleanPhone : 'whatsapp.com';
+$('#wa').href = base + '?text=' + encodeURIComponent(orderText());
+}
+$('#pdf').onclick = () => {
+if (!sel().length) { $('#msg').textContent = 'Сначала выберите позиции в каталоге.'; return; }
+window.print();
+};
+$('#xls').onclick = () => {
+const m = $('#msg');
+if (!sel().length) { m.textContent = 'Сначала выберите позиции в каталоге.'; return; }
+if (!window.XLSX) { m.textContent = 'Модуль Excel не загружен. Проверьте интернет.'; return; }
+const X = window.XLSX, a = sel(), n = a.length + 1;
+const ws = X.utils.aoa_to_sheet([['Артикул', 'Наименование', 'Кол-во', 'Оптовая цена', 'Сумма']].concat(a.map(x => ['REEX ' + x.m, full(x), qty[x.id], x.p, x.p * qty[x.id]])));
+X.utils.sheet_add_aoa(ws, [['', '', '', 'Итого', total()]], {origin: 'A' + (n + 2)});
+X.utils.sheet_add_aoa(ws, [['Дата', new Date().toLocaleDateString('ru-RU')], ['Салон / Клиент', $('#nm').value.trim()], ['Телефон', $('#ph').value.trim()], ['Комментарий', $('#cm').value.trim()]], {origin: 'G1'});
+ws['!cols'] = [{wch:22}, {wch:44}, {wch:8}, {wch:14}, {wch:16}, {wch:3}, {wch:16}, {wch:30}];
+const wb = X.utils.book_new();
+X.utils.book_append_sheet(wb, ws, 'Опт REEX');
+const blob = new Blob([X.write(wb, {bookType: 'xlsx', type: 'array'})], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+const u = URL.createObjectURL(blob), link = document.createElement('a');
+link.href = u;
+link.download = 'Опт_REEX_' + ($('#nm').value || 'заказ').replace(/[^\wА-Яа-яЁё-]+/g, '_') + '.xlsx';
+document.body.appendChild(link);
+link.click();
+link.remove();
+setTimeout(() => URL.revokeObjectURL(u), 5000);
+m.textContent = 'Файл Excel сохранён на устройство.';
+};
+$('#lb').onclick = () => { $('#lb').hidden = true; };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('#lb').hidden = true; });
+(async () => {
+try {
+const [rawItems, encOpt] = await Promise.all([
+fetch(SRC + 'reex.json').then(r => r.json()),
+fetch(SRC + 'reex.opt.enc.json').then(r => r.json())
+]);
+const optMap = await decOpt(encOpt, OPT_U, OPT_P);
+ITEMS = rawItems
+.filter(x => optMap[x.id] != null)
+.map(x => ({...x, p: Number(optMap[x.id]), c: detectColor(x)}));
+byId = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+chips();
+draw();
+bar();
+} catch (e) {
+$('#list').innerHTML = 'Не удалось загрузить оптовый прайс-лист: ' + esc(e.message) + '';
+}
+})();
